@@ -62,7 +62,7 @@ export default async function TeacherDashboard() {
     : 0
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">教师面板</h1>
         <p className="text-muted-foreground mt-1 text-sm">学生学习情况概览</p>
@@ -127,18 +127,6 @@ export default async function TeacherDashboard() {
           )}
         </div>
       </Card>
-
-      <div className="flex gap-3">
-        <Link href="/teacher/reports" className={buttonVariants()}>
-          查看周报
-        </Link>
-        <Link
-          href="/teacher/settings"
-          className={buttonVariants({ variant: 'outline' })}
-        >
-          设置
-        </Link>
-      </div>
     </div>
   )
 }

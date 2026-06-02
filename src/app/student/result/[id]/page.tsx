@@ -6,7 +6,11 @@ import { db, schema } from '@/lib/db'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 
-export default async function ResultPage({ params }: { params: Promise<{ id: string }> }) {
+export default async function ResultPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
   const { id } = await params
   const session = (await getSession())!
 
@@ -26,19 +30,20 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
     explanation: string
   }> | null
 
-  const scoreColor = submission.score && submission.score >= 80 ? 'default' : 'destructive'
+  const scoreColor =
+    submission.score && submission.score >= 80 ? 'default' : 'destructive'
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-xl font-semibold tracking-tight">批改结果</h1>
-          <p className="mt-0.5 text-sm text-muted-foreground">
+          <p className="text-muted-foreground mt-0.5 text-sm">
             {submission.submittedAt.toLocaleDateString('zh-CN')}
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-sm text-muted-foreground">得分</span>
+          <span className="text-muted-foreground text-sm">得分</span>
           <Badge variant={scoreColor} className="px-3 py-1 text-base">
             {submission.score}
           </Badge>
@@ -62,16 +67,22 @@ export default async function ResultPage({ params }: { params: Promise<{ id: str
                 <div className="mt-3 space-y-1.5 text-sm">
                   <p>
                     <span className="text-muted-foreground">你的答案：</span>
-                    <span className="font-medium">{d.studentAnswer || '（未作答）'}</span>
+                    <span className="font-medium">
+                      {d.studentAnswer || '（未作答）'}
+                    </span>
                   </p>
                   {!d.isCorrect && (
                     <>
                       <p>
-                        <span className="text-muted-foreground">正确答案：</span>
-                        <span className="font-medium text-green-700">{d.correctAnswer}</span>
+                        <span className="text-muted-foreground">
+                          正确答案：
+                        </span>
+                        <span className="font-medium text-green-700">
+                          {d.correctAnswer}
+                        </span>
                       </p>
                       {d.explanation && (
-                        <div className="mt-3 rounded-lg bg-muted/50 p-3 text-sm leading-relaxed text-foreground/80">
+                        <div className="bg-muted/50 text-foreground/80 mt-3 rounded-lg p-3 text-sm leading-relaxed">
                           {d.explanation}
                         </div>
                       )}

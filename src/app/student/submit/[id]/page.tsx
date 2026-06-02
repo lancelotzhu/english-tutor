@@ -8,7 +8,11 @@ import { Card } from '@/components/ui/card'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-export default function SubmitPage({ params }: { params: Promise<{ id: string }> }) {
+export default function SubmitPage({
+  params,
+}: {
+  params: Promise<{ id: string }>
+}) {
   const [file, setFile] = useState<File | null>(null)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
@@ -47,10 +51,12 @@ export default function SubmitPage({ params }: { params: Promise<{ id: string }>
   }
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
       <div>
         <h1 className="text-xl font-semibold tracking-tight">上传答案</h1>
-        <p className="mt-1 text-sm text-muted-foreground">拍照上传手写答案，AI 自动批改</p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          拍照上传手写答案，AI 自动批改
+        </p>
       </div>
       <Card className="shadow-sm">
         <form onSubmit={handleSubmit} className="space-y-5 px-6 py-5">
@@ -69,16 +75,20 @@ export default function SubmitPage({ params }: { params: Promise<{ id: string }>
               <img
                 src={URL.createObjectURL(file)}
                 alt="预览"
-                className="max-h-72 w-full object-contain bg-muted/30"
+                className="bg-muted/30 max-h-72 w-full object-contain"
               />
             </div>
           )}
           {error && (
-            <div className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            <div className="bg-destructive/10 text-destructive rounded-md px-3 py-2 text-sm">
               {error}
             </div>
           )}
-          <Button type="submit" className="w-full" disabled={!file || uploading}>
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={!file || uploading}
+          >
             {uploading ? '批改中...' : '提交批改'}
           </Button>
         </form>

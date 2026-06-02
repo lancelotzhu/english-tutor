@@ -35,10 +35,12 @@ export default async function HistoryPage() {
   const submissionByQuiz = new Map(submissions.map((s) => [s.quizId, s]))
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">历史记录</h1>
-        <p className="mt-1 text-sm text-muted-foreground">查看所有练习试卷和成绩</p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          查看所有练习试卷和成绩
+        </p>
       </div>
 
       {quizzes.length > 0 ? (
@@ -46,20 +48,33 @@ export default async function HistoryPage() {
           {quizzes.map((quiz) => {
             const sub = submissionByQuiz.get(quiz.id)
             return (
-              <Link key={quiz.id} href={sub ? `/student/result/${sub.id}` : `/student/quiz/${quiz.id}`}>
-                <Card className="flex items-center justify-between px-5 py-4 shadow-sm transition-colors hover:border-primary/30 hover:bg-primary/[0.02]">
+              <Link
+                key={quiz.id}
+                href={
+                  sub ? `/student/result/${sub.id}` : `/student/quiz/${quiz.id}`
+                }
+              >
+                <Card className="hover:border-primary/30 hover:bg-primary/[0.02] flex items-center justify-between px-5 py-4 shadow-sm transition-colors">
                   <div>
-                    <p className="font-medium">{QUIZ_TYPE_NAMES[quiz.quizType]}</p>
-                    <p className="mt-0.5 text-sm text-muted-foreground">
+                    <p className="font-medium">
+                      {QUIZ_TYPE_NAMES[quiz.quizType]}
+                    </p>
+                    <p className="text-muted-foreground mt-0.5 text-sm">
                       {quiz.generatedAt.toLocaleDateString('zh-CN')}
                     </p>
                   </div>
                   {sub ? (
-                    <Badge variant={sub.score && sub.score >= 80 ? 'default' : 'destructive'}>
+                    <Badge
+                      variant={
+                        sub.score && sub.score >= 80 ? 'default' : 'destructive'
+                      }
+                    >
                       {sub.score}分
                     </Badge>
                   ) : (
-                    <Badge variant="outline">{quiz.isCompleted ? '已完成' : '待完成'}</Badge>
+                    <Badge variant="outline">
+                      {quiz.isCompleted ? '已完成' : '待完成'}
+                    </Badge>
                   )}
                 </Card>
               </Link>

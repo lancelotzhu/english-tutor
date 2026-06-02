@@ -9,13 +9,18 @@ import { Label } from '@/components/ui/label'
 import { updateSettings, type SettingsState } from './actions'
 
 export default function SettingsPage() {
-  const [state, action, pending] = useActionState<SettingsState, FormData>(updateSettings, undefined)
+  const [state, action, pending] = useActionState<SettingsState, FormData>(
+    updateSettings,
+    undefined,
+  )
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">设置</h1>
-        <p className="mt-1 text-sm text-muted-foreground">配置学生等级和练习计划</p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          配置学生等级和练习计划
+        </p>
       </div>
 
       <Card className="shadow-sm">
@@ -25,7 +30,7 @@ export default function SettingsPage() {
             <select
               id="gradeLevel"
               name="gradeLevel"
-              className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm shadow-sm focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring"
+              className="border-input bg-background focus-visible:ring-ring h-9 w-full rounded-md border px-3 text-sm shadow-sm focus-visible:ring-1 focus-visible:outline-none"
             >
               <option value="7">七年级</option>
               <option value="8">八年级</option>
@@ -34,14 +39,24 @@ export default function SettingsPage() {
           </div>
           <div className="space-y-2">
             <Label htmlFor="vocabLevel">词汇基准</Label>
-            <Input id="vocabLevel" name="vocabLevel" type="number" defaultValue={3000} />
+            <Input
+              id="vocabLevel"
+              name="vocabLevel"
+              type="number"
+              defaultValue={3000}
+            />
           </div>
           <div className="space-y-2">
             <Label htmlFor="scheduleTime">每日出题时间</Label>
-            <Input id="scheduleTime" name="scheduleTime" type="time" defaultValue="07:00" />
+            <Input
+              id="scheduleTime"
+              name="scheduleTime"
+              type="time"
+              defaultValue="07:00"
+            />
           </div>
           {state?.error && (
-            <div className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
+            <div className="bg-destructive/10 text-destructive rounded-md px-3 py-2 text-sm">
               {state.error}
             </div>
           )}

@@ -13,7 +13,11 @@ const SOURCE_NAMES: Record<string, string> = {
 }
 
 export default async function MistakesPage() {
-  const student = db.select().from(schema.users).where(eq(schema.users.role, 'student')).get()
+  const student = db
+    .select()
+    .from(schema.users)
+    .where(eq(schema.users.role, 'student'))
+    .get()
   if (!student) return <p>未找到学生</p>
 
   const mistakes = db
@@ -25,32 +29,44 @@ export default async function MistakesPage() {
     .all()
 
   return (
-    <div className="mx-auto max-w-5xl space-y-6 px-6 py-8">
+    <div className="mx-auto w-full max-w-5xl space-y-6 px-6 py-8">
       <div>
         <h1 className="text-2xl font-semibold tracking-tight">错题库管理</h1>
-        <p className="mt-1 text-sm text-muted-foreground">管理线上和线下错题，帮助针对性练习</p>
+        <p className="text-muted-foreground mt-1 text-sm">
+          管理线上和线下错题，帮助针对性练习
+        </p>
       </div>
 
       <Card className="shadow-sm">
         <div className="px-6 py-5">
           <h2 className="mb-4 text-base font-medium">上传线下错题</h2>
-          <MistakeUploadForm studentId={student.id} gradeLevel={student.gradeLevel} />
+          <MistakeUploadForm
+            studentId={student.id}
+            gradeLevel={student.gradeLevel}
+          />
         </div>
       </Card>
 
       <div>
         <div className="mb-4 flex items-center justify-between">
           <h2 className="text-base font-medium">全部错题</h2>
-          <span className="text-sm text-muted-foreground">共 {mistakes.length} 条</span>
+          <span className="text-muted-foreground text-sm">
+            共 {mistakes.length} 条
+          </span>
         </div>
         <div className="space-y-2">
           {mistakes.map((m) => {
-            const content = m.content as { question?: unknown; correctAnswer?: string } | null
+            const content = m.content as {
+              question?: unknown
+              correctAnswer?: string
+            } | null
             return (
               <Card key={m.id} className="px-5 py-3.5 shadow-sm">
                 <div className="flex items-center gap-2">
-                  <Badge variant="outline">{SOURCE_NAMES[m.source] || m.source}</Badge>
-                  <span className="text-xs text-muted-foreground">
+                  <Badge variant="outline">
+                    {SOURCE_NAMES[m.source] || m.source}
+                  </Badge>
+                  <span className="text-muted-foreground text-xs">
                     {m.createdAt.toLocaleDateString('zh-CN')}
                   </span>
                 </div>
@@ -64,7 +80,9 @@ export default async function MistakesPage() {
                   </div>
                 )}
                 {content?.correctAnswer && (
-                  <p className="mt-2 text-sm text-green-700">答案：{String(content.correctAnswer)}</p>
+                  <p className="mt-2 text-sm text-green-700">
+                    答案：{String(content.correctAnswer)}
+                  </p>
                 )}
               </Card>
             )
